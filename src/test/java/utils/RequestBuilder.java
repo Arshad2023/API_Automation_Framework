@@ -21,6 +21,7 @@ public class RequestBuilder {
         switch (authType.toUpperCase()) {
 
             case "API_KEY":
+                //CHnaged added
                 builder.addHeader("x-api-key", ConfigReader.get("apiKey"));
                 break;
 
