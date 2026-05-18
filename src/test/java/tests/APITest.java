@@ -10,18 +10,19 @@ import utils.DataProviderUtils;
 import utils.ExcelUtils;
 import utils.LoggerUtil;
 import utils.ValidationUtils;
+
+import java.io.IOException;
 import java.util.Map;
 
 public class APITest extends BaseTest {
     @Test(dataProvider = "apiData", dataProviderClass = DataProviderUtils.class)
-    public void runTests(Map<String, String> data) {
+    public void runTests(Map<String, String> data) throws IOException {
 
         // ✅ Thread-safe Extent Test
         ExtentManager.test.set(
                 ExtentManager.extent.createTest(
                         data.get("TC_ID") + " : " + data.get("Description"))
         );
-
         try {
             String method = data.get("Method");
             String endpoint = data.get("Endpoint");
@@ -51,6 +52,7 @@ public class APITest extends BaseTest {
             // ✅ 1. Status Code Validation
             ValidationUtils.validateStatusCode(res, expectedStatus);
             ExtentManager.test.get().pass("Status Code Validation Passed: " + expectedStatus);
+            ExtentManager.test.get().pass("Response " + res);
 
             // ✅ 2. Schema Validation
             String schema = data.get("Schema");
@@ -67,7 +69,18 @@ public class APITest extends BaseTest {
                 ValidationUtils.validateJsonField(res, jsonPath, expectedValue);
                 ExtentManager.test.get().pass("Validation Passed: " + jsonPath);
             }
+            // 4. Response Time Validation
+            String time = data.get("ResponseTime");
+            if (time != null && !time.equalsIgnoreCase("NA")) {
+                long expectedTime = (long) Double.parseDouble(time);
+                ValidationUtils.validateResponseTime(res, expectedTime);
+            }
 
+            // 5. Full JSON Validation
+//            String jsonFileName = data.get("ExpectedJsonFile");
+//            if (jsonFileName != null && !jsonFileName.equalsIgnoreCase("NA")) {
+//                ValidationUtils.validateFullJson(res, jsonFileName);
+//            }
         } catch (Exception e) {
             ExtentManager.test.get().fail("Exception occurred: " + e.getMessage());
             LoggerUtil.log.error("Exception in testcase " + data.get("TC_ID"), e);

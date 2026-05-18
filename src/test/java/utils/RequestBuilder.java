@@ -16,6 +16,8 @@ public class RequestBuilder {
 
         if (authType == null) authType = "NONE";
 
+
+
         switch (authType.toUpperCase()) {
 
             case "API_KEY":

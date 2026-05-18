@@ -8,7 +8,6 @@
     <groupId>api.automation</groupId>
     <artifactId>restassured-framework</artifactId>
     <version>1.0-SNAPSHOT</version>
-
     <dependencies>
 
         <!-- Rest Assured -->
@@ -31,7 +30,11 @@
             <artifactId>poi-ooxml</artifactId>
             <version>5.2.3</version>
         </dependency>
-
+        <dependency>
+            <groupId>org.skyscreamer</groupId>
+            <artifactId>jsonassert</artifactId>
+            <version>1.5.1</version>
+        </dependency>
         <!-- Extent Reports -->
         <dependency>
             <groupId>com.aventstack</groupId>
